@@ -1,5 +1,6 @@
 package io.tana.bootcamp.validator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -12,9 +13,9 @@ class ProfileValidatorTest {
     private final User withoutNotifications = new User("Chebet", new Settings(null));
     private final User notificationsOff = new User("Dennis", new Settings(false));
 
-    @Test
+    @Test // 
     void returnsTrueWhenNotificationsIsOn() {
-        assertTrue(ProfileValidator.isNotified(withNotifications));
+        assertTrue(ProfileValidator.isNotified(withNotifications)); // 
     }
 
     @Test
@@ -24,11 +25,27 @@ class ProfileValidatorTest {
 
     @Test
     void returnsFalseWhenNotificationsIsMissing() {
-        assertFalse(ProfileValidator.isNotified(withoutNotifications));
+        assertFalse(ProfileValidator.isNotified(withoutNotifications)); // 
     }
 
     @Test
-    void returnsFalseWhenNotificationsIsOff() {
-        assertFalse(ProfileValidator.isNotified(notificationsOff));
+     void returnsOnWhenNotificationsIsOn() {
+     assertEquals("on", ProfileValidator.notificationLabel(withNotifications));
     }
+
+    @Test
+     void returnsOffWhenNotificationsIsOff() {
+     assertEquals("off", ProfileValidator.notificationLabel(notificationsOff));
+    }
+
+    @Test
+     void returnsNotSetWhenThereAreNoSettings() {
+     assertEquals("not set", ProfileValidator.notificationLabel(withoutSettings));
+    }
+
+    @Test
+     void returnsNotSetWhenNotificationsIsMissing() {
+     assertEquals("not set", ProfileValidator.notificationLabel(withoutNotifications));
+    }
+    
 }
