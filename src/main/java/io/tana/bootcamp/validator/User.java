@@ -21,8 +21,4 @@ public class User {
         return settings;
     }
 
-    public Object getLabel() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getLabel'");
-    }
 }
